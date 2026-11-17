@@ -37,6 +37,30 @@
       $bulk_progress = trinity_phbu_get_status_data();
     }
 
+    // only the nonces of the actions this user may run (each handler checks the capability again)
+    $nonces = [];
+
+    // the post editor's Trinity Audio metabox
+    if (current_user_can('edit_posts')) {
+      $nonces += [
+        'regenerate_tokens'  => wp_create_nonce('regenerate_tokens_action'),
+        'send_metric'        => wp_create_nonce('send_metric_action'),
+        'remove_post_banner' => wp_create_nonce('remove_post_banner_action')
+      ];
+    }
+
+    if (trinity_is_user_admin()) {
+      $nonces += [
+        'register'                 => wp_create_nonce('register_action'),
+        'update_unit_config'       => wp_create_nonce('update_unit_config_action'),
+        'assign_account_key'       => wp_create_nonce('assign_account_key_action'),
+        'contact_us'               => wp_create_nonce('contact_us_action'),
+        'get_package_info'         => wp_create_nonce('get_package_info_action'),
+        'audio_bulk_update'        => wp_create_nonce('audio_bulk_update_action'),
+        'audio_bulk_update_status' => wp_create_nonce('audio_bulk_update_status_action')
+      ];
+    }
+
     wp_localize_script(
       'trinity_audio_admin',
       'TRINITY_WP_ADMIN',
@@ -64,19 +88,7 @@
         'TRINITY_AUDIO_REMOVE_POST_BANNER'   => TRINITY_AUDIO_REMOVE_POST_BANNER,
         'TRINITY_AUDIO_PACKAGE_INFO'         => TRINITY_AUDIO_PACKAGE_INFO,
         'TRINITY_AUDIO_AJAX_NONCE_NAME'      => TRINITY_AUDIO_AJAX_NONCE_NAME,
-        'TRINITY_AUDIO_NONCES' => [
-              'register' => wp_create_nonce('register_action'),
-              'update_unit_config' => wp_create_nonce('update_unit_config_action'),
-              'assign_account_key' => wp_create_nonce('assign_account_key_action'),
-              'contact_us' => wp_create_nonce('contact_us_action'),
-              'regenerate_tokens' => wp_create_nonce('regenerate_tokens_action'),
-              'send_metric' => wp_create_nonce('send_metric_action'),
-              'remove_post_banner' => wp_create_nonce('remove_post_banner_action'),
-              'get_package_info' => wp_create_nonce('get_package_info_action'),
-
-              'audio_bulk_update' => wp_create_nonce('audio_bulk_update_action'),
-              'audio_bulk_update_status' => wp_create_nonce('audio_bulk_update_status_action'),
-        ]
+        'TRINITY_AUDIO_NONCES'               => $nonces
       ]
     );
   }
@@ -280,7 +292,7 @@
   }
 
   function trinity_audio_ajax_register() {
-    check_ajax_referer('register_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('register_action');
 
     trinity_register();
     wp_die();

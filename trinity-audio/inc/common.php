@@ -247,7 +247,7 @@
   }
 
   function trinity_save_publisher_token() {
-    check_ajax_referer('assign_account_key_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('assign_account_key_action');
 
     if (!trinity_get_install_key()) send_response('WRONG_INSTALLKEY');
     if (empty($_POST['publisher_token'])) send_response('WRONG_PUBLISHER_TOKEN');
@@ -269,7 +269,7 @@
   }
 
   function trinity_audio_ajax_contact_us() {
-    check_ajax_referer('contact_us_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('contact_us_action');
 
     $is_include_log = isset($_POST['include_log']);
 
@@ -386,7 +386,7 @@
   }
 
   function trinity_audio_ajax_update_unit_config() {
-    check_ajax_referer('update_unit_config_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('update_unit_config_action');
 
     trinity_api_request([
       'method' => 'PATCH',
@@ -441,13 +441,13 @@
   }
 
   function trinity_send_stat_metrics() {
-    check_ajax_referer('send_metric_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('send_metric_action', 'edit_posts');
 
     trinity_send_graphite_metric($_POST['metric']);
   }
 
   function trinity_audio_ajax_remove_post_banner() {
-    check_ajax_referer('remove_post_banner_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('remove_post_banner_action', 'edit_posts');
     update_option(TRINITY_AUDIO_REMOVE_POST_BANNER, time());
   }
 
@@ -697,4 +697,18 @@
 
   function trinity_check_post_nonce($action) {
     if (!wp_verify_nonce($_POST[TRINITY_AUDIO_NONCE_NAME], $action)) die(esc_html("Security check failed for $action"));
+  }
+
+  /**
+   * An AJAX (or admin-post) action's nonce, then the capability the action needs: a nonce only proves the request
+   * came from the user's own page, not that the user may run it. Refused the way a bad nonce is (-1, 403).
+   *
+   * @param string $action the nonce action
+   * @param string $capability the site admin's unless the action is for more users
+   * @param mixed ...$args the capability's object, e.g. the post id for 'edit_post'
+   */
+  function trinity_check_ajax_request($action, $capability = 'manage_options', ...$args) {
+    check_ajax_referer($action, TRINITY_AUDIO_AJAX_NONCE_NAME);
+
+    if (!current_user_can($capability, ...$args)) wp_die(-1, 403);
   }

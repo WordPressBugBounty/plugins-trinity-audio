@@ -173,6 +173,10 @@ Check your credit balance in the plugin dashboard. Players won't appear on new p
 
 == Changelog ==
 
+= 5.28.3 =
+ *Release Date - Nov 17, 2026*
+ * Security fixes
+
 = 5.28.2 =
  *Release Date - Oct 15, 2026*
  * Saves the exact voice selected in the settings, also for Voice v2 publishers

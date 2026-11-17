@@ -24,7 +24,7 @@
 
   // we have a separate function which has nonce checking, since we also run trinity_phbu_start() it via cron which doesn't require nonce checking
   function trinity_phbu_start_from_admin() {
-    check_ajax_referer('audio_bulk_update_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('audio_bulk_update_action');
 
     trinity_phbu_start();
   }
@@ -177,7 +177,7 @@
   }
 
   function trinity_phbu_get_status() {
-    check_ajax_referer('audio_bulk_update_status_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('audio_bulk_update_status_action');
 
     header('Content-type: application/json');
 

@@ -130,7 +130,7 @@
   }
 
   function trinity_get_and_render_package() {
-    check_ajax_referer('get_package_info_action', TRINITY_AUDIO_AJAX_NONCE_NAME);
+    trinity_check_ajax_request('get_package_info_action');
 
     $package_data = trinity_get_package_data();
     $result       = trinity_get_package_template($package_data, $_GET['retryNumber']);
