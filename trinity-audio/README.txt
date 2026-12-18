@@ -4,7 +4,7 @@ Contributors : TrinityAudio
 Tags: Text to Audio, Text to Speech, Audio Player, TTS Player, Content to audio, Text to voice, Voiceover, Accessibility, Audio, Turn text into audio, audio narrator
 Requires at least: 6.0
 Requires PHP: 7.2
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: trunk
 License: GPLv3 ONLY
 License URI : https://www.gnu.org/licenses/gpl-3.0.html
@@ -172,6 +172,10 @@ Check your credit balance in the plugin dashboard. Players won't appear on new p
 7. Trusted by leading media publications and content creators.
 
 == Changelog ==
+
+= 5.28.4 =
+ *Release Date - Dec 18, 2026*
+ * Messages from Trinity Audio in the plugin's pages can target specific plugin versions
 
 = 5.28.3 =
  *Release Date - Nov 17, 2026*

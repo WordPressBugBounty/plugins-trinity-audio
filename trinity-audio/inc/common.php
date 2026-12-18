@@ -654,7 +654,8 @@
   function notifications($package_data) {
     $result  = trinity_api_request([
       'method' => 'GET',
-      'path'   => TRINITY_AUDIO_NOTIFICATION_PATH . '?type=general'
+      // the version lets a message target chosen plugin versions, e.g. only the ones to update
+      'path'   => TRINITY_AUDIO_NOTIFICATION_PATH . '?type=general&version=' . rawurlencode(trinity_get_plugin_version())
     ]);
     $message = trinity_api_is_ok($result) ? $result['body']['message'] : null;
 
