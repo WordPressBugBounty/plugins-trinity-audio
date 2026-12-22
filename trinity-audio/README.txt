@@ -173,6 +173,10 @@ Check your credit balance in the plugin dashboard. Players won't appear on new p
 
 == Changelog ==
 
+= 5.28.5 =
+ *Release Date - Dec 21, 2026*
+ * Saves AI Summary in the player functions of the settings
+
 = 5.28.4 =
  *Release Date - Dec 18, 2026*
  * Messages from Trinity Audio in the plugin's pages can target specific plugin versions

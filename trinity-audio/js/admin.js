@@ -275,7 +275,8 @@ async function trinityAudioOnSettingsFormSubmit(form, isInitialSave) {
       fab,
       showSettings,
       shareEnabled,
-      audioVariantId
+      audioVariantId,
+      aiTTSSummaryConfigId
     } = TRINITY_UNIT_CONFIGURATION.getFormData();
     const saveButton = $('.trinity-page .save-button');
 
@@ -296,6 +297,7 @@ async function trinityAudioOnSettingsFormSubmit(form, isInitialSave) {
         showSettings: Number(showSettings),
         shareEnabled: Number(shareEnabled),
         audioVariantId: audioVariantId ? Number(audioVariantId) : '',
+        aiTTSSummaryConfigId: aiTTSSummaryConfigId ? Number(aiTTSSummaryConfigId) : '',
         [window.TRINITY_WP_ADMIN.TRINITY_AUDIO_AJAX_NONCE_NAME]: window.TRINITY_WP_ADMIN.TRINITY_AUDIO_NONCES.update_unit_config
       },
       complete() {

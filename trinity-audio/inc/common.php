@@ -392,18 +392,33 @@
       'method' => 'PATCH',
       'path'   => trinity_unit_path(),
       'body'   => [
-        'language'       => $_GET['language'] ?? null,
-        'voiceId'        => $_GET['voiceId'] ?? null,
-        'voiceStyle'     => $_GET['voiceStyle'] ?? null,
-        'fab'            => $_GET['fab'] ?? null,
-        'playbackRate'   => trinity_api_number($_GET['speed'] ?? null),
-        'themeId'        => trinity_api_number($_GET['themeId'] ?? null),
-        'audioVariantId' => trinity_api_number($_GET['audioVariantId'] ?? null),
-        'showPoweredBy'  => trinity_api_flag($_GET['poweredBy'] ?? null),
-        'showSettings'   => trinity_api_flag($_GET['showSettings'] ?? null),
-        'shareEnabled'   => trinity_api_flag($_GET['shareEnabled'] ?? null)
+        'language'             => $_GET['language'] ?? null,
+        'voiceId'              => $_GET['voiceId'] ?? null,
+        'voiceStyle'           => $_GET['voiceStyle'] ?? null,
+        'fab'                  => $_GET['fab'] ?? null,
+        'playbackRate'         => trinity_api_number($_GET['speed'] ?? null),
+        'themeId'              => trinity_api_number($_GET['themeId'] ?? null),
+        'audioVariantId'       => trinity_api_number($_GET['audioVariantId'] ?? null),
+        'showPoweredBy'        => trinity_api_flag($_GET['poweredBy'] ?? null),
+        'showSettings'         => trinity_api_flag($_GET['showSettings'] ?? null),
+        'shareEnabled'         => trinity_api_flag($_GET['shareEnabled'] ?? null),
+        'aiTTSSummaryConfigId' => trinity_api_clearable_number($_GET['aiTTSSummaryConfigId'] ?? null)
       ]
     ]);
+  }
+
+  /**
+   * A settings number that can be turned off (the AI Summary config id) as a number. An empty one ('') is sent as '':
+   * Integration API takes '' as null and clears the setting, and trinity_api_request leaves a null out of the body.
+   *
+   * @param string|null $value
+   * @return int|string|null null (not sent) leaves the setting out of the request
+   */
+  function trinity_api_clearable_number($value) {
+    if ($value === null) return null;
+    if (!is_numeric($value)) return '';
+
+    return (int)$value;
   }
 
   /**
